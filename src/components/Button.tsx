@@ -16,7 +16,7 @@ const styles = {
 };
 
 const base =
-  "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal";
+  "inline-flex items-center gap-2 rounded-[4px] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal";
 
 export function Button({ href, children, variant = "solid", external }: Props) {
   const className = `${base} ${styles[variant]}`;

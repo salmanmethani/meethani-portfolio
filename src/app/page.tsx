@@ -1,5 +1,7 @@
 import { Button } from "@/components/Button";
 import { ClosingCta } from "@/components/ClosingCta";
+import { HeroTiles } from "@/components/HeroTiles";
+import { ScrollBadge } from "@/components/ScrollBadge";
 import Link from "next/link";
 import { SceneIndex } from "@/components/SceneIndex";
 import {
@@ -25,52 +27,57 @@ export default function Home() {
 
       <main>
         {/* 01 Intro */}
-        <section id="intro" className="relative flex min-h-svh flex-col justify-end overflow-hidden pt-32">
-          <div className={`${wrap} ${sceneLeft} grid gap-10 pb-16 lg:grid-cols-[1fr_auto] lg:items-end`}>
-            <div>
-              <p className="eyebrow mb-6 text-ink-soft">
-                {profile.role} · {profile.location}
+        <section id="intro" className="relative flex flex-col overflow-hidden pt-28 lg:min-h-svh">
+          <div className={`${wrap} relative z-10`}>
+            <h1 className="display hero-title text-[clamp(56px,11.2vw,200px)] leading-[0.86]">
+              <span className="line"><span>I started with</span></span>
+              <span className="line"><span>brands. Now I</span></span>
+              <span className="line">
+                <span>
+                  design <span className="text-signal">products.</span>
+                </span>
+              </span>
+            </h1>
+          </div>
+
+          <div className={`${wrap} relative z-10 mt-12 pb-12 lg:mt-auto lg:pt-10`}>
+            <div className="hero-fade max-w-xl" style={{ animationDelay: "550ms" }}>
+              <p className="text-[clamp(17px,1.4vw,22px)] leading-snug text-ink-soft">
+                {profile.role} at {profile.company}, based in {profile.location}. {profile.years} years designing
+                brands, campaigns and SaaS products.
               </p>
-              <h1 className="display text-[clamp(64px,9.5vw,170px)]">
-                I started
-                <br />
-                with brands.
-                <br />
-                <span className="text-signal-ink">Now I design</span>
-                <br />
-                products.
-              </h1>
-              <p className="mt-8 max-w-xl text-[clamp(18px,1.6vw,24px)] leading-snug text-ink-soft">
-                {profile.role} at {profile.company}. {profile.years} years designing brands,
-                campaigns and SaaS products, and building them with no-code and AI.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Button href="#work">See the work ↓</Button>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="#work" variant="accent">
+                  See the work ↓
+                </Button>
                 <Button href={profile.bookingUrl} variant="outline" external>
-                  Book a 30-min call ↗
+                  Book a call ↗
                 </Button>
               </div>
             </div>
-            <div
-              aria-label="Portrait placeholder"
-              className="hidden aspect-[3/4] w-[clamp(220px,22vw,360px)] items-end rounded-[28px] bg-paper-2 p-5 text-xs uppercase tracking-[0.12em] text-ink-soft lg:flex"
-            >
-              Portrait goes here
-            </div>
           </div>
-          <a
-            href="#origin"
-            className="block border-y border-line py-3 text-sm font-semibold uppercase tracking-[0.14em]"
+
+          {/* Floating project tiles and the scroll badge, between the copy and the portrait */}
+          <div className="absolute bottom-[120px] left-[42%] z-10 hidden lg:block">
+            <HeroTiles />
+          </div>
+          <div className="hero-fade absolute bottom-10 left-[64%] z-20 hidden lg:block" style={{ animationDelay: "900ms" }}>
+            <ScrollBadge href="#origin" />
+          </div>
+
+          {/* Portrait slot: replace with a transparent cut-out PNG at public/portrait.png */}
+          <div
+            aria-hidden="true"
+            className="hero-portrait pointer-events-none absolute bottom-0 right-[clamp(20px,4vw,64px)] hidden h-[64svh] w-[min(32vw,500px)] lg:block"
           >
-            <span className="flex w-max marquee-track" aria-hidden="true">
-              {Array.from({ length: 12 }, (_, i) => (
-                <span key={i} className="px-6">
-                  Scroll for the story ·
-                </span>
-              ))}
-            </span>
-            <span className="sr-only">Scroll for the story</span>
-          </a>
+            <svg viewBox="0 0 400 520" className="h-full w-full text-paper-2" preserveAspectRatio="xMidYMax meet">
+              <circle cx="210" cy="150" r="92" fill="currentColor" />
+              <path d="M40 520c0-150 70-250 170-250s170 100 170 250Z" fill="currentColor" />
+              <text x="210" y="420" textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="2" fill="rgb(35 34 32 / 0.45)">
+                YOUR PORTRAIT HERE
+              </text>
+            </svg>
+          </div>
         </section>
 
         {/* 02 Origin (signature scroll scene in Phase 3) */}
