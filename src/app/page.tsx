@@ -1,6 +1,6 @@
 import { Button } from "@/components/Button";
-import { Header } from "@/components/Header";
-import { LocalTime } from "@/components/LocalTime";
+import { ClosingCta } from "@/components/ClosingCta";
+import Link from "next/link";
 import { SceneIndex } from "@/components/SceneIndex";
 import {
   brands,
@@ -20,13 +20,6 @@ const sceneLeft = "xl:pl-48";
 export default function Home() {
   return (
     <>
-      <a
-        href="#work"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
-      >
-        Skip to the work
-      </a>
-      <Header />
       <SceneIndex />
 
       <main>
@@ -158,8 +151,8 @@ export default function Home() {
             <ul className="grid gap-6 lg:grid-cols-3">
               {projects.map((project) => (
                 <li key={project.slug}>
-                  <a
-                    href={`#work`}
+                  <Link
+                    href={`/work/${project.slug}`}
                     className="group flex h-full flex-col rounded-[28px] bg-night-2 p-6 transition-colors hover:bg-signal"
                   >
                     <div className="mb-8 aspect-[4/3] rounded-2xl bg-night-line" aria-hidden="true" />
@@ -172,10 +165,15 @@ export default function Home() {
                     <p className="mt-auto pt-8 text-sm font-semibold uppercase tracking-[0.1em]">
                       Read the case study →
                     </p>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
+            <div className="mt-12">
+              <Button href="/work" variant="light">
+                All work →
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -237,52 +235,9 @@ export default function Home() {
         </section>
 
         {/* 08 Closing CTA */}
-        <section id="next" className="bg-signal py-32 text-paper">
-          <div className={`${wrap} ${sceneLeft}`}>
-            <p className="eyebrow mb-6 opacity-80">Get in touch</p>
-            <h2 className="display text-[clamp(64px,11vw,190px)]">
-              Let&apos;s build
-              <br />
-              the next thing.
-            </h2>
-            <p className="mt-8 max-w-xl text-[clamp(18px,1.6vw,24px)] leading-snug opacity-90">
-              Half an idea is enough. Book a call, message me on WhatsApp or send an email.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button href={profile.bookingUrl} variant="light" external>
-                Book a 30-min call ↗
-              </Button>
-              <Button href={profile.whatsappUrl} variant="outline" external>
-                WhatsApp ↗
-              </Button>
-              <Button href={`mailto:${profile.email}`} variant="outline">
-                {profile.email}
-              </Button>
-            </div>
-          </div>
-        </section>
+        <ClosingCta id="next" indent />
       </main>
 
-      <footer className="bg-night py-10 text-sm text-night-soft">
-        <div className={`${wrap} flex flex-wrap items-center justify-between gap-4`}>
-          <p>
-            Karachi, right now <LocalTime timezone={profile.timezone} /> · Replies within 24 hours
-          </p>
-          <ul className="flex gap-6">
-            <li>
-              <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:text-night-text">
-                LinkedIn ↗
-              </a>
-            </li>
-            <li>
-              <a href={profile.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-night-text">
-                Instagram ↗
-              </a>
-            </li>
-          </ul>
-          <p>© 2026 {profile.name}</p>
-        </div>
-      </footer>
     </>
   );
 }

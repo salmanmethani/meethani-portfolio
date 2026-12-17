@@ -9,6 +9,7 @@ export const profile = {
   timezone: "Asia/Karachi",
   years: 13,
   email: "salmanmethani@gmail.com",
+  whatsappNumber: "923318103637",
   bookingUrl:
     "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1FQ7Y85xXdxVRIFwK1PdnKsmrqyISJocdEYihWaEv2Hwz_WQ79diviPFnil8zC7Q9XB8prHhWT",
   whatsappUrl: "https://wa.me/923318103637",
@@ -17,6 +18,14 @@ export const profile = {
     "https://www.linkedin.com/in/salman-methani-41a152136/details/recommendations/",
   instagramUrl: "https://www.instagram.com/salman.methani/",
 };
+
+export const navItems = [
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/lab", label: "Lab" },
+  { href: "/contact", label: "Contact" },
+];
 
 export const scenes = [
   { id: "intro", label: "Intro" },
@@ -65,14 +74,22 @@ export const stats = [
 
 export type Project = {
   slug: string;
-  tag: string;
+  tag: "Product" | "Campaign" | "Web";
   title: string;
   summary: string;
   role: string;
+  year: string;
+  team: string;
   isProtected?: boolean;
+  // Case study body. TODO(Salman): replace placeholders with real problem, decisions and results.
+  problem: string;
+  decisions: string[];
+  outcome: string;
+  learned: string;
 };
 
-// Summaries are placeholders until Salman sends problem, role and result.
+const TODO = "Details coming soon.";
+
 export const projects: Project[] = [
   {
     slug: "cloudways-platform",
@@ -81,7 +98,18 @@ export const projects: Project[] = [
     summary:
       "Unified UI, a complete rethink of the Cloudways platform interface, plus Cloudways Autonomous and AI Copilot.",
     role: "Product designer",
+    year: "2022 to now",
+    team: "Design, product and engineering at DigitalOcean (Cloudways)",
     isProtected: true,
+    problem:
+      "Cloudways had grown feature by feature, and the platform interface no longer felt like one product. New launches like Autonomous and AI Copilot needed new flows and a clearer information architecture.",
+    decisions: [
+      "Unified UI: one navigation model and design language across the whole platform.",
+      "Cloudways Autonomous: new user flows for a managed, auto-scaling hosting product.",
+      "Cloudways AI Copilot: designing how an AI assistant explains and fixes server issues.",
+    ],
+    outcome: TODO,
+    learned: TODO,
   },
   {
     slug: "bfcm-prepathon",
@@ -90,6 +118,12 @@ export const projects: Project[] = [
     summary:
       "Black Friday campaigns and the Prepathon virtual events for Cloudways, from concept to every touchpoint.",
     role: "Lead designer",
+    year: "2022",
+    team: "Marketing, social and product teams at Cloudways",
+    problem: TODO,
+    decisions: [TODO],
+    outcome: TODO,
+    learned: TODO,
   },
   {
     slug: "ecommerce-website",
@@ -97,26 +131,78 @@ export const projects: Project[] = [
     title: "Ecommerce website",
     summary: "An online store designed and built end to end. Details coming soon.",
     role: "Designer and builder",
+    year: "TBC",
+    team: "Solo",
+    problem: TODO,
+    decisions: [TODO],
+    outcome: TODO,
+    learned: TODO,
   },
+];
+
+export const about = {
+  intro:
+    "I'm Salman, a Senior Product Designer at DigitalOcean (Cloudways), based in Karachi. I started in brand and campaign design in 2013 and crossed into product design at Cloudways.",
+  paragraphs: [
+    "For years I designed logos, social content and full campaigns at agencies like Creomind, Brandians and Abtach. I learned to start with the brand's voice and the people it speaks to.",
+    "At Cloudways I joined as a creative designer, but I kept ending up in UX discussions and user flows. Today I design the platform itself, including Unified UI, Cloudways Autonomous and AI Copilot.",
+    "I still like making things with my own hands. I build websites with no-code tools and use AI to prototype and ship faster.",
+  ],
+  facts: [
+    { label: "Role", value: "Senior Product Designer, DigitalOcean (Cloudways)" },
+    { label: "Experience", value: "13 years, since 2013" },
+    { label: "Based in", value: "Karachi, Pakistan, working worldwide" },
+    { label: "Focus", value: "Product design, UX, branding, no-code and AI" },
+    { label: "Background", value: "Agency, brand and SaaS product teams" },
+  ],
+};
+
+export const faq = [
+  {
+    q: "Do you take freelance work alongside your full-time role?",
+    a: "Yes, a few projects at a time. Book a call and we'll see if the timing works.",
+  },
+  {
+    q: "How does a project start?",
+    a: "With a 30-minute call. If we're a fit, I send a short brief with scope, timeline and price.",
+  },
+  {
+    q: "Can you build the website as well as design it?",
+    a: "Yes. I build marketing sites with no-code tools, so you can update them yourself after launch.",
+  },
+  {
+    q: "Which time zones do you work with?",
+    a: "I'm in Karachi (UTC+5) and work with teams in Europe, the Middle East and North America.",
+  },
+];
+
+export const labItems = [
+  { kind: "Templates", text: "Website templates I've designed and built." },
+  { kind: "GitHub", text: "Small open-source tools and experiments." },
+  { kind: "Automation guides", text: "Step-by-step guides for no-code and AI workflows." },
 ];
 
 export const services = [
   {
+    id: "product",
     problem: "My product confuses people.",
     name: "Product design and UX",
     youGet: "Flows and screens your developers can build, tested with real users.",
   },
   {
+    id: "branding",
     problem: "I need a brand people remember.",
     name: "Branding",
     youGet: "A logo, colours, type and the rules to use them.",
   },
   {
+    id: "websites",
     problem: "I need a website live, fast.",
     name: "No-code websites",
     youGet: "A live site you can update yourself.",
   },
   {
+    id: "campaigns",
     problem: "I'm launching and need it to look right.",
     name: "Campaign and marketing design",
     youGet: "Launch visuals, social and landing pages that match.",
