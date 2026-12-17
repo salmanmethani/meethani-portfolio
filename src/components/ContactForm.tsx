@@ -99,7 +99,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-signal px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-paper hover:bg-ink disabled:opacity-60"
+          className="rounded-full bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-paper hover:bg-signal hover:text-ink disabled:opacity-60"
         >
           {pending ? "Sending…" : "Send message"}
         </button>

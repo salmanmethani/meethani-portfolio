@@ -52,7 +52,7 @@ export default function AboutPage() {
           <ol className="divide-y divide-line border-y border-line">
             {journey.map((stop) => (
               <li key={stop.year} className="grid gap-2 py-6 sm:grid-cols-[120px_1fr_1fr] sm:items-baseline">
-                <span className="font-semibold tabular-nums text-signal">{stop.year}</span>
+                <span className="font-semibold tabular-nums text-signal-ink">{stop.year}</span>
                 <span className="display text-4xl">{stop.role}</span>
                 <span className="text-ink-soft sm:text-right">{stop.org}</span>
               </li>

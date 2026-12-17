@@ -21,7 +21,7 @@ export default function LabPage() {
           <ul className="grid gap-6 md:grid-cols-3">
             {labItems.map((item) => (
               <li key={item.kind} className="flex min-h-72 flex-col rounded-[28px] border border-dashed border-line p-8">
-                <p className="eyebrow text-signal">{item.kind}</p>
+                <p className="eyebrow text-signal-ink">{item.kind}</p>
                 <p className="mt-4 text-lg">{item.text}</p>
                 <p className="mt-auto pt-8 text-sm text-ink-soft">Coming soon</p>
               </li>

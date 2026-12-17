@@ -48,7 +48,7 @@ export function WhatsAppStarter() {
         href={`https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(text)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex rounded-full bg-night-text px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-night hover:bg-signal hover:text-paper"
+        className="inline-flex rounded-full bg-night-text px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-night hover:bg-signal hover:text-ink"
       >
         Open WhatsApp ↗
       </a>

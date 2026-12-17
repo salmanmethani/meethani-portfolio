@@ -16,7 +16,7 @@ export function UnlockForm({ slug }: { slug: string }) {
 
   return (
     <div className="rounded-[28px] border border-line p-8">
-      <p className="eyebrow mb-3 text-signal">Password protected</p>
+      <p className="eyebrow mb-3 text-signal-ink">Password protected</p>
       <p className="text-lg">
         This case study covers work under NDA. Enter the password I shared with you, or{" "}
         <a className="underline" href={`mailto:${profile.email}?subject=Access to ${slug}`}>
@@ -45,7 +45,7 @@ export function UnlockForm({ slug }: { slug: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-signal px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-paper hover:bg-ink disabled:opacity-60"
+          className="rounded-full bg-ink px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-paper hover:bg-signal hover:text-ink disabled:opacity-60"
         >
           {pending ? "Checking…" : "Unlock case study"}
         </button>

@@ -72,6 +72,18 @@ export const stats = [
   { value: "5", label: "Teams across agency and SaaS" },
 ];
 
+export type ProjectAccent = "azure" | "ginger" | "sage" | "blush" | "butter" | "cassis";
+
+// Literal class names so Tailwind generates them.
+export const accentClasses: Record<ProjectAccent, string> = {
+  azure: "bg-azure text-ink",
+  ginger: "bg-signal text-ink",
+  sage: "bg-sage text-ink",
+  blush: "bg-blush text-ink",
+  butter: "bg-butter text-ink",
+  cassis: "bg-cassis text-night-text",
+};
+
 export type Project = {
   slug: string;
   tag: "Product" | "Campaign" | "Web";
@@ -81,6 +93,8 @@ export type Project = {
   year: string;
   team: string;
   isProtected?: boolean;
+  // Complementary colour that ties the project together across the site.
+  accent: ProjectAccent;
   // Case study body. TODO(Salman): replace placeholders with real problem, decisions and results.
   problem: string;
   decisions: string[];
@@ -93,6 +107,7 @@ const TODO = "Details coming soon.";
 export const projects: Project[] = [
   {
     slug: "cloudways-platform",
+    accent: "azure",
     tag: "Product",
     title: "Cloudways platform",
     summary:
@@ -113,6 +128,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bfcm-prepathon",
+    accent: "ginger",
     tag: "Campaign",
     title: "BFCM and Prepathon",
     summary:
@@ -127,6 +143,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ecommerce-website",
+    accent: "sage",
     tag: "Web",
     title: "Ecommerce website",
     summary: "An online store designed and built end to end. Details coming soon.",

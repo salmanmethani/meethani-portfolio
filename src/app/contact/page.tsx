@@ -29,20 +29,20 @@ export default function ContactPage() {
       {/* Route 1: book a call */}
       <section id="call" className="pb-16">
         <div className="mx-auto max-w-[1600px] px-[clamp(20px,4vw,64px)]">
-          <div className="grid gap-10 rounded-[28px] bg-signal p-[clamp(28px,4vw,56px)] text-paper lg:grid-cols-2">
+          <div className="grid gap-10 rounded-[28px] bg-signal p-[clamp(28px,4vw,56px)] text-ink lg:grid-cols-2">
             <div>
               <p className="eyebrow opacity-80">01 · Call, 30 minutes on video</p>
               <h2 className="display mt-4 text-[clamp(44px,5vw,80px)]">Book a call.</h2>
               <p className="mt-4 max-w-md opacity-90">Open slots show in your own time zone.</p>
               <div className="mt-8">
-                <Button href={profile.bookingUrl} variant="light" external>
+                <Button href={profile.bookingUrl} variant="solid" external>
                   Pick a time ↗
                 </Button>
               </div>
             </div>
             <dl className="space-y-6 self-end">
               {callAgenda.map((row) => (
-                <div key={row.who} className="grid grid-cols-[80px_1fr] gap-4 border-t border-paper/30 pt-4">
+                <div key={row.who} className="grid grid-cols-[80px_1fr] gap-4 border-t border-ink/20 pt-4">
                   <dt className="font-semibold">{row.who}</dt>
                   <dd className="opacity-90">{row.what}</dd>
                 </div>
@@ -56,7 +56,7 @@ export default function ContactPage() {
       <section id="write" className="pb-16">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-[clamp(20px,4vw,64px)] lg:grid-cols-[1fr_2fr] [&>*]:min-w-0">
           <div>
-            <p className="eyebrow text-signal">02 · Write, two minutes</p>
+            <p className="eyebrow text-signal-ink">02 · Write, two minutes</p>
             <h2 className="display mt-4 text-[clamp(44px,5vw,80px)]">Send a message.</h2>
             <p className="mt-4 text-ink-soft">Half an idea is enough. Working it out together is part of the job.</p>
             <dl className="mt-10 space-y-4 text-sm">

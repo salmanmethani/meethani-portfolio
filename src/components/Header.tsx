@@ -12,7 +12,7 @@ export function Header() {
           <span className="block text-base">Methani</span>
         </Link>
         <NavLinks />
-        <Button href={profile.bookingUrl} external>
+        <Button href={profile.bookingUrl} variant="accent" external>
           Book a call
         </Button>
       </div>

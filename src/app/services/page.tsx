@@ -38,7 +38,7 @@ export default function ServicesPage() {
           <ul className="divide-y divide-line border-y border-line">
             {services.map((s, i) => (
               <li key={s.id} id={s.id} className="grid scroll-mt-28 gap-6 py-12 lg:grid-cols-[80px_1fr_1fr]">
-                <span className="font-semibold tabular-nums text-signal">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-semibold tabular-nums text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <p className="text-[clamp(24px,2.4vw,36px)] font-semibold leading-tight">&ldquo;{s.problem}&rdquo;</p>
                   <h2 className="display mt-4 text-5xl">{s.name}</h2>
@@ -59,7 +59,7 @@ export default function ServicesPage() {
           <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((item, i) => (
               <li key={item.step} className="border-t border-ink pt-6">
-                <span className="text-sm font-semibold tabular-nums text-signal">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-sm font-semibold tabular-nums text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
                 <p className="display mt-2 text-4xl">{item.step}</p>
                 <p className="mt-2 text-ink-soft">{item.text}</p>
               </li>

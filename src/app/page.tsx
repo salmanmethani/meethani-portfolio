@@ -8,6 +8,7 @@ import {
   origin,
   process,
   profile,
+  accentClasses,
   projects,
   services,
   stats,
@@ -35,7 +36,7 @@ export default function Home() {
                 <br />
                 with brands.
                 <br />
-                <span className="text-signal">Now I design</span>
+                <span className="text-signal-ink">Now I design</span>
                 <br />
                 products.
               </h1>
@@ -76,7 +77,7 @@ export default function Home() {
         <section id="origin" className="py-32">
           <div className={`${wrap} ${sceneLeft} grid gap-12 lg:grid-cols-2`}>
             <div>
-              <p className="eyebrow mb-6 text-signal">2013 · Where it started</p>
+              <p className="eyebrow mb-6 text-signal-ink">2013 · Where it started</p>
               <h2 className="display text-[clamp(56px,9vw,150px)]">{origin.heading}</h2>
               <ul className="mt-10 flex flex-wrap gap-2">
                 {origin.skills.map((skill) => (
@@ -101,7 +102,7 @@ export default function Home() {
             <ol className="grid gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
               {journey.map((stop) => (
                 <li key={stop.year} className="flex min-h-64 flex-col justify-between bg-paper p-8">
-                  <span className="text-sm font-semibold tabular-nums text-signal">{stop.year}</span>
+                  <span className="text-sm font-semibold tabular-nums text-signal-ink">{stop.year}</span>
                   <div>
                     <p className="display text-[clamp(56px,6vw,104px)]">{stop.word}</p>
                     <p className="mt-3 text-sm text-ink-soft">
@@ -153,10 +154,10 @@ export default function Home() {
                 <li key={project.slug}>
                   <Link
                     href={`/work/${project.slug}`}
-                    className="group flex h-full flex-col rounded-[28px] bg-night-2 p-6 transition-colors hover:bg-signal"
+                    className="group flex h-full flex-col rounded-[28px] bg-night-2 p-6 transition-colors hover:bg-[#3a3834]"
                   >
-                    <div className="mb-8 aspect-[4/3] rounded-2xl bg-night-line" aria-hidden="true" />
-                    <p className="eyebrow text-signal-on-night group-hover:text-night-text">
+                    <div className={`mb-8 aspect-[4/3] rounded-2xl transition-transform duration-500 group-hover:scale-[0.98] ${accentClasses[project.accent]}`} aria-hidden="true" />
+                    <p className="eyebrow text-signal-on-night">
                       {project.tag}
                       {project.isProtected ? " · Password protected" : ""}
                     </p>
@@ -188,7 +189,7 @@ export default function Home() {
                   <p className="text-[clamp(22px,2vw,30px)] font-semibold leading-tight">
                     &ldquo;{service.problem}&rdquo;
                   </p>
-                  <p className="eyebrow mt-8 text-signal">{service.name}</p>
+                  <p className="eyebrow mt-8 text-signal-ink">{service.name}</p>
                   <p className="mt-2 text-ink-soft">{service.youGet}</p>
                 </li>
               ))}
@@ -196,7 +197,7 @@ export default function Home() {
             <ol className="mt-20 grid gap-8 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
               {process.map((item, i) => (
                 <li key={item.step}>
-                  <span className="text-sm font-semibold tabular-nums text-signal">
+                  <span className="text-sm font-semibold tabular-nums text-signal-ink">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <p className="display mt-2 text-4xl">{item.step}</p>

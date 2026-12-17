@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { Project } from "@/content/site";
+import { type Project, accentClasses } from "@/content/site";
 
 const filters = ["All", "Product", "Campaign", "Web"] as const;
 type Filter = (typeof filters)[number];
@@ -38,8 +38,10 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
               href={`/work/${project.slug}`}
               className="group flex h-full flex-col rounded-[28px] border border-line p-6 transition-colors hover:border-ink"
             >
-              <div className="mb-8 aspect-[4/3] rounded-2xl bg-paper-2" aria-hidden="true" />
-              <p className="eyebrow text-signal">
+              <div className={`mb-8 flex aspect-[4/3] items-end rounded-2xl p-5 ${accentClasses[project.accent]}`} aria-hidden="true">
+                <span className="display text-3xl opacity-80">{project.title}</span>
+              </div>
+              <p className="eyebrow text-signal-ink">
                 {project.tag} · {project.year}
                 {project.isProtected ? " · Password protected" : ""}
               </p>
@@ -55,7 +57,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
                   <dd>{project.team}</dd>
                 </div>
               </dl>
-              <p className="mt-auto pt-8 text-sm font-semibold uppercase tracking-[0.1em] group-hover:text-signal">
+              <p className="mt-auto pt-8 text-sm font-semibold uppercase tracking-[0.1em] group-hover:text-signal-ink">
                 Read the case study →
               </p>
             </Link>

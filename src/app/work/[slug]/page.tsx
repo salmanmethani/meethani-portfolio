@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ClosingCta } from "@/components/ClosingCta";
 import { ProtectedContent } from "@/components/ProtectedContent";
-import { type Project, projects } from "@/content/site";
+import { type Project, accentClasses, projects } from "@/content/site";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -20,15 +20,15 @@ function CaseBody({ project }: { project: Project }) {
   return (
     <div className="space-y-20">
       <section>
-        <h2 className="eyebrow mb-4 text-signal">The problem</h2>
+        <h2 className="eyebrow mb-4 text-signal-ink">The problem</h2>
         <p className="text-[clamp(20px,1.8vw,28px)] leading-snug">{project.problem}</p>
       </section>
       <section>
-        <h2 className="eyebrow mb-4 text-signal">Key decisions</h2>
+        <h2 className="eyebrow mb-4 text-signal-ink">Key decisions</h2>
         <ol className="space-y-4">
           {project.decisions.map((d, i) => (
             <li key={d} className="flex gap-6 border-t border-line pt-4 text-lg">
-              <span className="font-semibold tabular-nums text-signal">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-semibold tabular-nums text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
               <span>{d}</span>
             </li>
           ))}
@@ -39,11 +39,11 @@ function CaseBody({ project }: { project: Project }) {
         <div className="aspect-[4/3] rounded-[28px] bg-paper-2" />
       </div>
       <section>
-        <h2 className="eyebrow mb-4 text-signal">Outcome</h2>
+        <h2 className="eyebrow mb-4 text-signal-ink">Outcome</h2>
         <p className="text-lg">{project.outcome}</p>
       </section>
       <section>
-        <h2 className="eyebrow mb-4 text-signal">What I learned</h2>
+        <h2 className="eyebrow mb-4 text-signal-ink">What I learned</h2>
         <p className="text-lg">{project.learned}</p>
       </section>
     </div>
@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
       <div className="mx-auto mb-20 max-w-[1600px] px-[clamp(20px,4vw,64px)]">
-        <div className="aspect-[16/9] rounded-[28px] bg-paper-2" aria-hidden="true" />
+        <div className={`aspect-[16/9] rounded-[28px] ${accentClasses[project.accent]}`} aria-hidden="true" />
       </div>
       <div className="mx-auto max-w-3xl px-[clamp(20px,4vw,64px)] pb-32">
         {project.isProtected ? (
