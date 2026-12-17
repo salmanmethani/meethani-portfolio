@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { ClosingCta } from "@/components/ClosingCta";
@@ -22,11 +23,14 @@ export default function AboutPage() {
 
       <section className="pb-24">
         <div className="mx-auto grid max-w-[1600px] gap-12 px-[clamp(20px,4vw,64px)] lg:grid-cols-[1fr_1.2fr]">
-          <div
-            aria-label="Portrait placeholder"
-            className="flex aspect-[3/4] items-end rounded-[28px] bg-paper-2 p-5 text-xs uppercase tracking-[0.12em] text-ink-soft"
-          >
-            Portrait goes here
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[28px] bg-night">
+            <Image
+              src="/images/about-portrait.webp"
+              alt="Portrait of Salman Methani in a dark crew-neck, studio light"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
           </div>
           <div>
             <div className="space-y-6 text-[clamp(18px,1.5vw,22px)] leading-relaxed">
@@ -43,6 +47,23 @@ export default function AboutPage() {
               ))}
             </dl>
           </div>
+        </div>
+      </section>
+
+      <section className="pb-24">
+        <div className="mx-auto max-w-[1600px] px-[clamp(20px,4vw,64px)]">
+          <p className="eyebrow mb-8 text-ink-soft">Off the clock</p>
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {[
+              { src: "/images/about-city.webp", alt: "Salman sitting on a railing in the city" },
+              { src: "/images/about-studio.webp", alt: "Salman in a cap, black and white studio portrait" },
+              { src: "/images/about-silhouette.webp", alt: "Salman in profile, rim-lit silhouette" },
+            ].map((photo) => (
+              <li key={photo.src} className="relative aspect-[3/4] overflow-hidden rounded-[20px] bg-paper-2">
+                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

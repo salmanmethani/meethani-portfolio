@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button } from "@/components/Button";
 import { ClosingCta } from "@/components/ClosingCta";
 import { HeroTiles } from "@/components/HeroTiles";
@@ -65,18 +66,17 @@ export default function Home() {
             <ScrollBadge href="#origin" />
           </div>
 
-          {/* Portrait slot: replace with a transparent cut-out PNG at public/portrait.png */}
-          <div
-            aria-hidden="true"
-            className="hero-portrait pointer-events-none absolute bottom-0 right-[clamp(20px,4vw,64px)] hidden h-[64svh] w-[min(32vw,500px)] lg:block"
-          >
-            <svg viewBox="0 0 400 520" className="h-full w-full text-paper-2" preserveAspectRatio="xMidYMax meet">
-              <circle cx="210" cy="150" r="92" fill="currentColor" />
-              <path d="M40 520c0-150 70-250 170-250s170 100 170 250Z" fill="currentColor" />
-              <text x="210" y="420" textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="2" fill="rgb(35 34 32 / 0.45)">
-                YOUR PORTRAIT HERE
-              </text>
-            </svg>
+          {/* Hero portrait: transparent cut-out */}
+          <div className="hero-portrait pointer-events-none absolute bottom-0 right-[clamp(20px,6vw,120px)] hidden h-[80svh] lg:block">
+            <Image
+              src="/images/portrait-hero.webp"
+              alt="Salman Methani sitting on a studio stool"
+              width={374}
+              height={992}
+              priority
+              sizes="30vh"
+              className="h-full w-auto object-contain object-bottom"
+            />
           </div>
         </section>
 
